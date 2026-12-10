@@ -1,0 +1,14 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connexion TikTok · Compte Juste Studio</title><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#10221B;background:#F4F1E8;line-height:1.55}h1{font-size:28px}code{background:#fff;padding:8px 12px;border-radius:8px;display:block;word-break:break-all;font-size:18px;border:2px solid #10221B}button{margin-top:12px;font-size:18px;padding:10px 18px;border-radius:10px;border:0;background:#0F7B55;color:#fff}</style></head><body>
+<h1>Connexion TikTok</h1>
+<div id="ok" hidden>
+<p>TikTok a bien donné son accord. Voici le code à usage unique (il expire au bout de quelques minutes) :</p>
+<code id="code"></code><button onclick="navigator.clipboard.writeText(document.getElementById('code').textContent);this.textContent='Copié'">Copier</button>
+<p>Colle-le maintenant dans GitHub : dépôt <b>usine-shorts</b> → onglet <b>Actions</b> → <b>Connecter TikTok</b> → <b>Run workflow</b> → champ « code » → <b>Run workflow</b>.</p>
+</div>
+<div id="ko" hidden><p>Pas de code dans l'adresse. Reprends le lien d'autorisation depuis le début.</p><p id="err"></p></div>
+<script>
+const q=new URLSearchParams(location.search);const c=q.get('code');
+if(c){document.getElementById('code').textContent=c;document.getElementById('ok').hidden=false}
+else{document.getElementById('ko').hidden=false;document.getElementById('err').textContent=q.get('error_description')||''}
+</script>
+</body></html>
